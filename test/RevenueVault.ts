@@ -15,7 +15,9 @@ void describe('RevenueVault', async function () {
     return { token, vault };
   }
 
-  async function payFrom(client: typeof ukClient, token: any, vault: any, value: number) {
+  type Deployed = Awaited<ReturnType<typeof setup>>;
+
+  async function payFrom(client: typeof ukClient, token: Deployed['token'], vault: Deployed['vault'], value: number) {
     await token.write.setOperator([vault.address, farFuture], { account: client.account });
     const enc = await fhevm.helpers.encryptUint64({
       value,
@@ -25,7 +27,7 @@ void describe('RevenueVault', async function () {
     await vault.write.pay([enc.externalEuint64, enc.inputProof], { account: client.account });
   }
 
-  async function ownerSeesTotal(vault: any) {
+  async function ownerSeesTotal(vault: Deployed['vault']) {
     return fhevm.helpers.decryptUint64({
       euint64: await vault.read.getTotal(),
       contractAddress: vault.address,
@@ -33,7 +35,7 @@ void describe('RevenueVault', async function () {
     });
   }
 
-  async function ownerSeesPayers(vault: any) {
+  async function ownerSeesPayers(vault: Deployed['vault']) {
     return fhevm.helpers.decryptUint64({
       euint64: await vault.read.getPayerCount(),
       contractAddress: vault.address,
@@ -41,7 +43,7 @@ void describe('RevenueVault', async function () {
     });
   }
 
-  async function lenderSeesResult(vault: any) {
+  async function lenderSeesResult(vault: Deployed['vault']) {
     return fhevm.helpers.decryptBool({
       ebool: await vault.read.getResult([lender.account.address]),
       contractAddress: vault.address,
@@ -114,8 +116,6 @@ void describe('RevenueVault', async function () {
       }),
     );
 
-    await assert.rejects(
-      vault.write.proveToLender([lender.account.address, 1000n, 2n], { account: ukClient.account }),
-    );
+    await assert.rejects(vault.write.proveToLender([lender.account.address, 1000n, 2n], { account: ukClient.account }));
   });
 });

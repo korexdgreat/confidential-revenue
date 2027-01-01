@@ -48,7 +48,6 @@ export default defineConfig({
       url: configVariable('BSC_TESTNET_RPC_URL'),
       accounts: [configVariable('BSC_TESTNET_PRIVATE_KEY')],
     },
-
   },
   verify: {
     etherscan: {
