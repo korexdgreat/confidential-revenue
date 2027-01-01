@@ -1,7 +1,7 @@
 import { emptyTask, task } from 'hardhat/config';
 import { definePlugin } from 'hardhat/plugins';
 import { ArgumentType } from 'hardhat/types/arguments';
-import type { HardhatPlugin } from 'hardhat/types/plugins';
+
 
 const templateTasks = definePlugin({
   id: 'fhevm-hardhat-template',
