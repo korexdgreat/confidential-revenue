@@ -16,4 +16,24 @@ contract RevenueVault is ZamaMultiChainConfig {
         total = FHE.asEuint64(0);
         FHE.allowThis(total);
     }
+
+function pay(externalEuint64 encryptedAmount, bytes calldata inputProof) external {
+    euint64 amount = FHE.fromExternal(encryptedAmount, inputProof);
+
+    total = FHE.add(total, amount);
+    FHE.allowThis(total);
+    FHE.allow(total, owner);
+
+    if(!hasPaid[msg.sender]) {
+        hasPaid[msg.sender] = true;
+        payerCount += 1;
+    }
+
+}
+
+function getTotal() external view returns (euint64) {
+    return total;
+}
+
+
 }
