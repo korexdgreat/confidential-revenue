@@ -3,7 +3,7 @@ import { definePlugin } from 'hardhat/plugins';
 import { ArgumentType } from 'hardhat/types/arguments';
 import type { HardhatPlugin } from 'hardhat/types/plugins';
 
-const templateTasks: HardhatPlugin = definePlugin({
+const templateTasks = definePlugin({
   id: 'fhevm-hardhat-template',
   tasks: [
     task('accounts', 'Prints the accounts exposed by the selected network')

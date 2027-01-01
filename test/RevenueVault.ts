@@ -61,11 +61,11 @@ void describe('RevenueVault', async function () {
 
     const total = await ownerSeesTotal(vault);
     console.log('Tunde sees total =', total);
-    assert.equal(BigInt(total), 1300n);
+    assert.equal(total, 1300n);
 
     const payers = await ownerSeesPayers(vault);
     console.log('Tunde sees payers =', payers);
-    assert.equal(BigInt(payers), 2n);
+    assert.equal(payers, 2n);
 
     await assert.rejects(
       fhevm.helpers.decryptUint64({
@@ -84,11 +84,11 @@ void describe('RevenueVault', async function () {
 
     const total = await ownerSeesTotal(vault);
     console.log('Client had 100, tried to pay 600. Tunde sees total =', total);
-    assert.equal(BigInt(total), 0n);
+    assert.equal(total, 0n);
 
     const payers = await ownerSeesPayers(vault);
     console.log('Zero payment counted as payer?', payers);
-    assert.equal(BigInt(payers), 0n);
+    assert.equal(payers, 0n);
   });
 
   void it('lender sees only YES or NO', async function () {
